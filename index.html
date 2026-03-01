@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Estilo Livre | Barbearia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <meta name="description" content="Estilo Livre: barbearia fictícia moderna e clássica. Conheça serviços, depoimentos e agende seu horário." />
+  <meta name="theme-color" content="#000000" />
+
+  <!-- Bootstrap CSS (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="text-light" data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="100" tabindex="0">
+
+  <a href="#main" class="visually-hidden visually-hidden-focusable position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill bg-warning text-dark fw-bold text-decoration-none" style="z-index: 2000;">Pular para o conteúdo</a>
+
+<!-- HEADER + NAVBAR -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-secondary">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#home" aria-label="Ir para Home">
+          <img
+            src="https://placehold.co/84x84/111111/FFFFFF/png?text=EL"
+            alt="Logo Estilo Livre"
+            class="brand-badge"
+          />
+          <span class="fw-semibold">Estilo Livre</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar"
+          aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#sobre">Sobre Nós</a></li>
+            <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
+            <li class="nav-item"><a class="nav-link" href="#depoimentos">Depoimentos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+          </ul>
+
+          <button type="button" class="btn btn-warning ms-lg-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalAgendar">
+            Agendar agora
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+      <div class="d-flex align-items-center gap-3">
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+
+  <!-- MODAL DE AGENDAMENTO -->
+  <div class="modal fade" id="modalAgendar" tabindex="-1" aria-labelledby="modalAgendarLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-light border border-secondary rounded-5">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title fw-semibold" id="modalAgendarLabel">Agendar horário</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formAgendamento" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label for="agNome" class="form-label">Nome</label>
+              <input type="text" class="form-control" id="agNome" required placeholder="Seu nome" />
+              <div class="invalid-feedback">Informe seu nome.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="agServico" class="form-label">Serviço</label>
+              <select class="form-select" id="agServico" required>
+                <option value="" selected disabled>Selecione um serviço</option>
+                <option>Corte de Cabelo</option>
+                <option>Barba</option>
+                <option>Hidratação</option>
+                <option>Combo Completo</option>
+              </select>
+              <div class="invalid-feedback">Selecione um serviço.</div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label for="agData" class="form-label">Data</label>
+                <input type="date" class="form-control" id="agData" required />
+                <div class="invalid-feedback">Escolha uma data.</div>
+              </div>
+              <div class="col-sm-6">
+                <label for="agHora" class="form-label">Hora</label>
+                <input type="time" class="form-control" id="agHora" required />
+                <div class="invalid-feedback">Escolha um horário.</div>
+              </div>
+            </div>
+
+            <div class="mt-4 d-grid gap-2 d-sm-flex">
+              <button type="submit" class="btn btn-warning fw-semibold">Confirmar</button>
+              <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancelar</button>
+            </div>
+
+            <p class="text-light-emphasis small mt-3 mb-0">
+              *Agendamento demonstrativo (site fictício). Nenhum dado é enviado para servidor.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME (HERO/BANNER) -->
+  <section id="home" class="hero d-flex align-items-center">
+    <div class="container py-5">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <p class="text-warning fw-semibold mb-2">Barbearia moderna • Clássica • Autêntica</p>
+          <h1 class="display-4 fw-bold">Seu estilo, do seu jeito.</h1>
+          <p class="lead text-light-emphasis mt-3">
+            Na <span class="text-warning fw-semibold">Estilo Livre</span>, o corte é preciso, a barba é arte
+            e o atendimento é de respeito. Venha viver a experiência.
+          </p>
+
+          <div class="chips-hero d-flex flex-wrap gap-2 mt-3">
+            <span class="chip"><i class="bi bi-award"></i> Profissionais certificados</span>
+            <span class="chip"><i class="bi bi-shield-check"></i> Higiene rigorosa</span>
+            <span class="chip"><i class="bi bi-clock"></i> Pontualidade</span>
+          </div>
+
+          <div class="d-flex gap-2 mt-4 flex-wrap">
+            <a href="#servicos" class="btn btn-warning btn-lg fw-semibold">
+              Ver serviços
+            </a>
+            <a href="#contato" class="btn btn-outline-light btn-lg">
+              Falar com a equipe
+            </a>
+          </div>
+
+          <div class="row g-3 mt-4">
+            <div class="col-sm-4">
+              <div class="p-3 rounded-4 bg-black border border-secondary">
+                <div class="fw-bold">+10 anos</div>
+                <div class="text-light-emphasis small">de experiência</div>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="p-3 rounded-4 bg-black border border-secondary">
+                <div class="fw-bold">Avaliação 5.0</div>
+                <div class="text-light-emphasis small">clientes satisfeitos</div>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="p-3 rounded-4 bg-black border border-secondary">
+                <div class="fw-bold">Ambiente premium</div>
+                <div class="text-light-emphasis small">conforto e estilo</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-lg-5 d-none d-lg-block">
+          <div class="p-4 rounded-5 bg-black bg-opacity-50 border border-secondary">
+            <h5 class="fw-semibold mb-3">Horários</h5>
+            <ul class="list-unstyled text-light-emphasis mb-0">
+              <li class="d-flex justify-content-between"><span>Seg–Sex</span><span>09:00–19:00</span></li>
+              <li class="d-flex justify-content-between"><span>Sábado</span><span>09:00–16:00</span></li>
+              <li class="d-flex justify-content-between"><span>Domingo</span><span>Fechado</span></li>
+            </ul>
+            <hr class="border-secondary my-4" />
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-geo-alt text-warning"></i>
+              <span class="text-light-emphasis">Av. Exemplo, 123 • Centro</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE NÓS -->
+  <section id="sobre" class="py-5">
+    <div class="container py-3">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <img
+            src="https://images.unsplash.com/photo-1599351431407-74f2777b1f82?auto=format&fit=crop&w=1200&q=80"
+            class="img-fluid rounded-5 border border-secondary"
+            alt="Ambiente da barbearia"
+            loading="lazy"
+          />
+        </div>
+        <div class="col-lg-6">
+          <h2 class="section-title fw-bold">Sobre Nós</h2>
+          <p class="text-light-emphasis mt-3">
+            A <span class="text-warning fw-semibold">Estilo Livre</span> nasceu para unir o clássico e o moderno:
+            técnicas tradicionais, produtos de qualidade e um espaço pensado para você relaxar.
+          </p>
+          <p class="text-light-emphasis">
+            Nosso foco é entender o seu estilo e entregar um resultado impecável — seja um corte social, degradê,
+            barba alinhada ou aquele cuidado completo.
+          </p>
+
+          <div class="row g-3 mt-2">
+            <div class="col-md-6">
+              <div class="p-3 rounded-4 bg-black border border-secondary h-100">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi bi-scissors text-warning"></i>
+                  <span class="fw-semibold">Profissionais experientes</span>
+                </div>
+                <div class="text-light-emphasis small mt-1">Técnica + visão de estilo.</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 rounded-4 bg-black border border-secondary h-100">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi bi-stars text-warning"></i>
+                  <span class="fw-semibold">Experiência premium</span>
+                </div>
+                <div class="text-light-emphasis small mt-1">Conforto, higiene e atendimento.</div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-warning mt-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalAgendar">
+            Quero um horário
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS (CARDS) -->
+  <section id="servicos" class="py-5 bg-black">
+    <div class="container py-3">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-2">
+        <div>
+          <h2 class="section-title fw-bold mb-1">Serviços</h2>
+          <p class="text-light-emphasis mb-0">Escolha o cuidado ideal para o seu estilo.</p>
+        </div>
+        <div class="services-note d-flex align-items-center gap-2">
+          <i class="bi bi-calendar2-check text-warning"></i>
+          <span class="text-light-emphasis">Atendimento com hora marcada</span>
+          <span class="badge text-bg-warning text-dark rounded-pill px-3 py-2 ms-1">Sem fila</span>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-3">
+        <div class="col-md-6 col-lg-3">
+          <div class="card bg-dark border-secondary h-100 rounded-5">
+            <div class="card-body">
+              <div class="service-icon text-warning mb-2"><i class="bi bi-scissors"></i></div>
+              <h5 class="card-title fw-semibold">Corte de Cabelo</h5>
+              <p class="card-text text-light-emphasis">
+                Social, degradê, freestyle — com acabamento e finalização.
+              </p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">R$ 45</span>
+                <span class="badge text-bg-secondary">30–45min</span>
+              </div>
+              <button class="btn btn-outline-warning w-100 mt-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalAgendar" data-servico="Corte de Cabelo">
+                Agendar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card bg-dark border-secondary h-100 rounded-5">
+            <div class="card-body">
+              <div class="service-icon text-warning mb-2"><i class="bi bi-person"></i></div>
+              <h5 class="card-title fw-semibold">Barba</h5>
+              <p class="card-text text-light-emphasis">
+                Alinhamento, navalha, toalha quente e pós-barba.
+              </p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">R$ 35</span>
+                <span class="badge text-bg-secondary">20–30min</span>
+              </div>
+              <button class="btn btn-outline-warning w-100 mt-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalAgendar" data-servico="Barba">
+                Agendar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card bg-dark border-secondary h-100 rounded-5">
+            <div class="card-body">
+              <div class="service-icon text-warning mb-2"><i class="bi bi-droplet"></i></div>
+              <h5 class="card-title fw-semibold">Hidratação</h5>
+              <p class="card-text text-light-emphasis">
+                Tratamento capilar para brilho, força e maciez.
+              </p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">R$ 40</span>
+                <span class="badge text-bg-secondary">25–35min</span>
+              </div>
+              <button class="btn btn-outline-warning w-100 mt-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalAgendar" data-servico="Hidratação">
+                Agendar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card bg-dark border-secondary h-100 rounded-5">
+            <div class="card-body">
+              <div class="service-icon text-warning mb-2"><i class="bi bi-gem"></i></div>
+              <h5 class="card-title fw-semibold">Combo Completo</h5>
+              <p class="card-text text-light-emphasis">
+                Corte + barba + finalização premium. A experiência completa.
+              </p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">R$ 75</span>
+                <span class="badge text-bg-secondary">50–70min</span>
+              </div>
+              <button class="btn btn-outline-warning w-100 mt-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalAgendar" data-servico="Combo Completo">
+                Agendar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <a href="#contato" class="btn btn-outline-warning btn-lg fw-semibold">
+          Agendar pelo formulário
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS (CAROUSEL) -->
+  <section id="depoimentos" class="py-5">
+    <div class="container py-3">
+      <h2 class="section-title fw-bold text-center">Depoimentos</h2>
+      <p class="text-light-emphasis text-center mb-4">
+        O que nossos clientes dizem sobre a Estilo Livre.
+      </p>
+
+      <div id="carouselDepoimentos" class="carousel slide" data-bs-ride="carousel" aria-label="Depoimentos de clientes">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselDepoimentos" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Depoimento 1"></button>
+          <button type="button" data-bs-target="#carouselDepoimentos" data-bs-slide-to="1" aria-label="Depoimento 2"></button>
+          <button type="button" data-bs-target="#carouselDepoimentos" data-bs-slide-to="2" aria-label="Depoimento 3"></button>
+        </div>
+
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="p-4 p-lg-5 bg-black rounded-5 border border-secondary text-center">
+              <div class="fs-4">“Corte impecável e atendimento diferenciado. Virei cliente!”</div>
+              <div class="text-warning fw-semibold mt-3">— Lucas M.</div>
+              <div class="text-light-emphasis small">Cliente desde 2024</div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="p-4 p-lg-5 bg-black rounded-5 border border-secondary text-center">
+              <div class="fs-4">“A barba com toalha quente é outro nível. Recomendo muito.”</div>
+              <div class="text-warning fw-semibold mt-3">— Rafael S.</div>
+              <div class="text-light-emphasis small">Avaliação 5 estrelas</div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="p-4 p-lg-5 bg-black rounded-5 border border-secondary text-center">
+              <div class="fs-4">“Ambiente top, pontualidade e o combo vale cada centavo.”</div>
+              <div class="text-warning fw-semibold mt-3">— Diego A.</div>
+              <div class="text-light-emphasis small">Cliente frequente</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselDepoimentos" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselDepoimentos" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Próximo</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO (FORMULÁRIO) -->
+  <section id="contato" class="py-5 bg-black">
+    <div class="container py-3">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5">
+          <div class="p-4 rounded-5 border border-secondary h-100">
+            <h2 class="section-title fw-bold">Contato</h2>
+            <p class="text-light-emphasis mt-3">
+              Preencha o formulário e a equipe retorna em breve. Se preferir, chame no WhatsApp.
+            </p>
+
+            <div class="d-flex flex-column gap-2 mt-4">
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-telephone text-warning"></i>
+                <span class="text-light-emphasis">(31) 99999-9999</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-envelope text-warning"></i>
+                <span class="text-light-emphasis">contato@estilolivre.com</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-geo-alt text-warning"></i>
+                <span class="text-light-emphasis">Av. Exemplo, 123 • Centro</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-warning mt-4 w-100 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalAgendar">
+              Agendar por aqui
+            </button>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="p-4 rounded-5 border border-secondary h-100 bg-dark">
+            <form id="formContato" class="needs-validation" novalidate>
+              <div class="mb-3">
+                <label for="nome" class="form-label">Nome</label>
+                <input type="text" class="form-control" id="nome" placeholder="Seu nome" required />
+                <div class="invalid-feedback">Informe seu nome.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">E-mail</label>
+                <input type="email" class="form-control" id="email" placeholder="seuemail@exemplo.com" required />
+                <div class="invalid-feedback">Informe um e-mail válido.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="mensagem" class="form-label">Mensagem</label>
+                <textarea class="form-control" id="mensagem" rows="5" placeholder="Escreva sua mensagem..." required></textarea>
+                <div class="invalid-feedback">Escreva uma mensagem.</div>
+              </div>
+
+              <div class="d-grid d-sm-flex gap-2">
+                <button type="submit" class="btn btn-warning btn-lg fw-semibold">
+                  Enviar mensagem
+                </button>
+                <button type="reset" class="btn btn-outline-light btn-lg">
+                  Limpar
+                </button>
+              </div>
+
+              <div class="alert alert-success mt-3 d-none" id="alertContato" role="alert">
+                Mensagem enviada com sucesso! (demo)
+              </div>
+
+              <p class="text-light-emphasis small mt-3 mb-0">
+                *Este é um formulário demonstrativo (barbearia fictícia). Nenhum dado é enviado para servidor.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+    </main>
+
+  <footer class="py-4 border-top border-secondary">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <span class="text-light-emphasis">© 2026 Estilo Livre • Barbearia fictícia</span>
+      <div class="footer-social d-flex align-items-center gap-3 order-md-2">
+        <a class="icon-link" href="#" aria-label="Instagram (demo)"><i class="bi bi-instagram"></i></a>
+        <a class="icon-link" href="#" aria-label="WhatsApp (demo)"><i class="bi bi-whatsapp"></i></a>
+        <a class="icon-link" href="#" aria-label="Facebook (demo)"><i class="bi bi-facebook"></i></a>
+      </div>
+      <div class="d-flex gap-3">
+        <a class="link-light link-underline-opacity-0 link-underline-opacity-75-hover" href="#home">Home</a>
+        <a class="link-light link-underline-opacity-0 link-underline-opacity-75-hover" href="#servicos">Serviços</a>
+        <a class="link-light link-underline-opacity-0 link-underline-opacity-75-hover" href="#contato">Contato</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante (voltar ao topo) -->
+  <a href="#home" class="btn btn-warning rounded-circle fab align-items-center justify-content-center shadow" id="btnTopo" aria-label="Voltar ao topo" title="Voltar ao topo">
+    <i class="bi bi-arrow-up"></i>
+  </a>
+
+  <!-- Toast (feedback do agendamento) -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toastAgendamento" class="toast text-bg-dark border border-secondary" role="alert" aria-live="polite" aria-atomic="true">
+      <div class="toast-header bg-black text-light border-secondary">
+        <i class="bi bi-check2-circle text-warning me-2"></i>
+        <strong class="me-auto">Estilo Livre</strong>
+        <small class="text-light-emphasis">Agora</small>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Fechar"></button>
+      </div>
+      <div class="toast-body" id="toastAgendamentoBody">
+        Agendamento registrado (demo).
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (CDN) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  
+  <script src="js/app.js"></script>
+</body>
+</html>

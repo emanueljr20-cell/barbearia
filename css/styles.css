@@ -1,0 +1,285 @@
+:root{
+      /* Ajuste simples de tema (opcional) */
+      --el-accent: #ffc107; /* warning */
+      --el-bg: #0b0d10;
+    }
+
+    
+
+.hero{
+  position: relative;
+  min-height: 76vh;
+  overflow: hidden;
+}
+
+/* imagem do banner em camada separada para permitir filtros */
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image: url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=2000&q=80");
+  background-size: cover;
+  background-position: center 35%;
+  transform: scale(1.04);
+  filter: brightness(1.08) contrast(1.08) saturate(1.08);
+}
+
+/* overlay para legibilidade do texto, mas sem "matar" a foto */
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(900px 520px at 25% 35%, rgba(0,0,0,.25), rgba(0,0,0,.62)),
+    linear-gradient(120deg, rgba(0,0,0,.55), rgba(0,0,0,.28));
+}
+
+/* garante que o conteúdo fique acima das camadas */
+.hero > .container{
+  position: relative;
+  z-index: 2;
+}
+
+html { scroll-behavior: smooth; }
+
+    body{
+  font-family: 'Barlow', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  letter-spacing: .01em;
+      background: var(--el-bg);
+    }
+
+    /* Offset para âncoras com navbar sticky */
+    section { scroll-margin-top: 86px; }
+
+    .section-title { letter-spacing: .04em; }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .service-icon { font-size: 1.6rem; }
+
+    .btn-warning { box-shadow: 0 8px 24px rgba(255, 193, 7, .12); }
+
+    /* Botão flutuante */
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1030;
+      display: none;
+    }
+
+    .fab.show { display: inline-flex; }
+
+    /* Melhor contraste para placeholders no tema escuro */
+    .form-control::placeholder { color: rgba(255,255,255,.45); }
+
+    /* Espaçamento do topo por causa da navbar sticky em mobile */
+    @media (max-width: 575.98px){
+      section { scroll-margin-top: 94px; }
+    }
+
+/* Foco visível consistente */
+:focus-visible{
+  outline: 3px solid rgba(255, 193, 7, .8);
+  outline-offset: 3px;
+}
+
+/* Reduz movimento se usuário preferir */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  .carousel, .carousel *{
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Micro-interações leves */
+.card{
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(0,0,0,.35);
+}
+
+/* Melhor leitura no hero */
+.hero .lead{
+  max-width: 44ch;
+}
+
+/* ===== v4: Polimento visual (beauty pass) ===== */
+
+:root{
+  --el-accent: #ffc107;
+  --el-accent-2: #ffb703;
+  --el-bg: #0b0d10;
+  --el-panel: rgba(0,0,0,.55);
+  --el-border: rgba(255,255,255,.12);
+}
+
+/* Fundo com leve textura */
+body::before{
+  content:"";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 500px at 15% 20%, rgba(255,193,7,.12), transparent 60%),
+    radial-gradient(900px 500px at 85% 10%, rgba(255,255,255,.06), transparent 55%),
+    radial-gradient(700px 420px at 80% 85%, rgba(255,193,7,.08), transparent 60%);
+  opacity: .9;
+  z-index: 0;
+}
+body > *{ position: relative; z-index: 1; }
+
+/* Navbar com blur (glass) */
+header .navbar{
+  backdrop-filter: blur(10px);
+  background: rgba(0,0,0,.82) !important;
+}
+header .navbar .nav-link{
+  position: relative;
+}
+header .navbar .nav-link.active::after{
+  content:"";
+  position:absolute;
+  left: .6rem;
+  right: .6rem;
+  bottom: .35rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255,193,7,.95), rgba(255,193,7,.15));
+}
+
+/* Hero: melhora contraste e "depth" */
+/* Chips */
+.chip{
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .45rem .75rem;
+  border-radius: 999px;
+  background: rgba(0,0,0,.55);
+  border: 1px solid var(--el-border);
+  color: rgba(255,255,255,.85);
+  font-weight: 600;
+  font-size: .95rem;
+}
+.chip i{ color: var(--el-accent); }
+
+/* Títulos e seções */
+.section-title{
+  position: relative;
+  display: inline-block;
+}
+.section-title::after{
+  content:"";
+  display:block;
+  width: 64px;
+  height: 4px;
+  margin-top: .55rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--el-accent), rgba(255,193,7,.15));
+}
+
+/* Painéis com efeito glass */
+.bg-black.border, .p-4.rounded-5.border, .p-3.rounded-4.bg-black.border, .p-4.rounded-5.bg-black.bg-opacity-50.border{
+  background: rgba(0,0,0,.55) !important;
+  border-color: var(--el-border) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Cards de serviço */
+.card{
+  border-color: var(--el-border) !important;
+  background: rgba(17,18,22,.65) !important;
+}
+.service-icon{
+  width: 44px;
+  height: 44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius: 14px;
+  background: rgba(255,193,7,.12);
+  border: 1px solid rgba(255,193,7,.20);
+  margin-bottom: .85rem;
+}
+.service-icon i{ font-size: 1.35rem; }
+
+/* Botões: mais premium */
+.btn-warning{
+  background: linear-gradient(180deg, #ffd34a, #ffc107);
+  border: none;
+}
+.btn-warning:hover{
+  filter: brightness(1.02);
+}
+.btn-outline-warning{
+  border-color: rgba(255,193,7,.55);
+}
+.btn-outline-warning:hover{
+  background: rgba(255,193,7,.12);
+  border-color: rgba(255,193,7,.75);
+}
+
+/* Services note */
+.services-note{
+  padding: .45rem .75rem;
+  border-radius: 999px;
+  border: 1px solid var(--el-border);
+  background: rgba(0,0,0,.35);
+}
+
+/* Carousel: borda e espaçamento */
+.carousel .bg-black{
+  background: rgba(0,0,0,.55) !important;
+}
+
+/* Footer social icons */
+.footer-social .icon-link{
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid var(--el-border);
+  color: rgba(255,255,255,.85);
+  text-decoration: none;
+  background: rgba(0,0,0,.35);
+}
+.footer-social .icon-link:hover{
+  border-color: rgba(255,193,7,.55);
+  background: rgba(255,193,7,.08);
+  color: #fff;
+}
+
+/* FAB mais elegante */
+.fab{
+  width: 48px;
+  height: 48px;
+}
+.fab i{ font-size: 1.1rem; }
+
+/* Ajuste: textos levemente mais legíveis em telas grandes */
+@media (min-width: 992px){
+  .display-4{ letter-spacing: .01em; }
+}
+
+/* v4: reveal */
+.reveal-on-scroll{
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.reveal-on-scroll.revealed{
+  opacity: 1;
+  transform: translateY(0);
+}
